@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>MACKSPORTS - Watch Live Matches</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f4f4; }
+        header { background: #222; color: #fff; padding: 20px; text-align: center; }
+        nav { background: #333; padding: 10px; text-align: center; }
+        nav a { color: #fff; margin: 0 15px; text-decoration: none; font-weight: bold; }
+        .container { max-width: 900px; margin: 30px auto; background: #fff; padding: 20px; border-radius: 8px; }
+        button { margin-top: 10px; padding: 8px 16px; }
+        iframe { width: 100%; height: 400px; border: none; margin-top: 10px; }
+        input[type="text"] { display: block; margin-top: 10px; width: 100%; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MACKSPORTS - Watch Live Matches</h1>
+    </header>
+    <nav>
+        <a href="news.html">News</a>
+        <a href="stream.html">Watch Live Matches</a>
+    </nav>
+    <div class="container">
+        <h2>Watch Live Matches</h2>
+        <p>Paste your match stream URL below (e.g., YouTube live link):</p>
+        <input type="text" id="stream-url" placeholder="Enter stream URL">
+        <button onclick="
+            const url = document.getElementById('stream-url').value;
+            document.getElementById('live-frame').src = url;
+        ">Watch</button>
+        <iframe id="live-frame" src=""></iframe>
+    </div>
+</body>
+</html>

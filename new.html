@@ -1,0 +1,104 @@
+new<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>MACKSPORTS - News</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f4f4; }
+        header { background: #222; color: #fff; padding: 20px; text-align: center; }
+        nav { background: #333; padding: 10px; text-align: center; }
+        nav a { color: #fff; margin: 0 15px; text-decoration: none; font-weight: bold; }
+        .container { max-width: 900px; margin: 30px auto; background: #fff; padding: 20px; border-radius: 8px; }
+        .news-post { border-bottom: 1px solid #ddd; padding: 10px 0; position: relative; }
+        .news-post:last-child { border-bottom: none; }
+        .delete-btn {
+            position: absolute; right: 10px; top: 10px;
+            background: #e74c3c; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;
+        }
+        label, textarea, input[type="text"] { display: block; margin-top: 10px; width: 100%; }
+        button { margin-top: 10px; padding: 8px 16px; }
+        .delete-segment {
+            margin: 30px 0 0 0;
+            padding: 20px;
+            background: #ffeaea;
+            border: 1px solid #e74c3c;
+            border-radius: 8px;
+        }
+        .delete-segment h3 {
+            color: #e74c3c;
+        }
+    </style>
+    <script>
+        // Simulate admin authentication (for demo only)
+        const isAdmin = true; // Set to false for viewers
+
+        function postNews(event) {
+            event.preventDefault();
+            if (!isAdmin) return;
+            const title = document.getElementById('news-title').value;
+            const content = document.getElementById('news-content').value;
+            if (title && content) {
+                addNewsPost(title, content);
+                document.getElementById('news-title').value = '';
+                document.getElementById('news-content').value = '';
+            }
+        }
+
+        function addNewsPost(title, content) {
+            const newsList = document.getElementById('news-list');
+            const post = document.createElement('div');
+            post.className = 'news-post';
+            post.innerHTML = `<h3>${title}</h3><p>${content}</p>`;
+            if (isAdmin) {
+                const delBtn = document.createElement('button');
+                delBtn.className = 'delete-btn';
+                delBtn.textContent = 'Delete';
+                delBtn.onclick = function() { post.remove(); };
+                post.appendChild(delBtn);
+            }
+            newsList.prepend(post);
+        }
+
+        function deleteAllNews() {
+            if (isAdmin) {
+                if (confirm("Are you sure you want to delete ALL news?")) {
+                    document.getElementById('news-list').innerHTML = '';
+                }
+            }
+        }
+
+        window.onload = function() {
+            // Hide post form for viewers
+            if (!isAdmin) {
+                document.getElementById('post-form').style.display = 'none';
+                document.getElementById('delete-segment').style.display = 'none';
+            }
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>MACKSPORTS - Get Your Sport News Here!!!</h1>
+    </header>
+    <nav>
+        <a href="news.html">News</a>
+        <a href="stream.html">Watch Live Matches</a>
+    </nav>
+    <div class="container">
+        <h2>Post Sport News</h2>
+        <form id="post-form" onsubmit="postNews(event)">
+            <label for="news-title">Title:</label>
+            <input type="text" id="news-title" required>
+            <label for="news-content">Content:</label>
+            <textarea id="news-content" rows="4" required></textarea>
+            <button type="submit">Post News</button>
+        </form>
+        <h2>Latest News</h2>
+        <div id="news-list"></div>
+        <div id="delete-segment" class="delete-segment">
+            <h3>Delete All News</h3>
+            <button onclick="deleteAllNews()">Delete All News</button>
+            <p style="color:#e74c3c;">Warning: This will remove all news posts!</p>
+        </div>
+    </div>
+</body>
+</html>
